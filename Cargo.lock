@@ -363,7 +363,7 @@ dependencies = [
 
 [[package]]
 name = "cleanshield"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "cleanshield-core",
@@ -378,7 +378,7 @@ dependencies = [
 
 [[package]]
 name = "cleanshield-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "dirs 6.0.0",

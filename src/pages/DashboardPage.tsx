@@ -351,13 +351,23 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full table-fixed text-left border-collapse">
+              <colgroup>
+                <col className="w-[68px]" />
+                <col />
+                <col className="w-[116px]" />
+                <col className="w-[68px]" />
+              </colgroup>
               <thead>
                 <tr className="border-b border-[var(--border-subtle)] text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
-                  <th className="py-2.5 px-3 font-semibold">{t.dashboard.pid}</th>
+                  <th className="py-2.5 px-3 font-semibold whitespace-nowrap">{t.dashboard.pid}</th>
                   <th className="py-2.5 px-3 font-semibold">{t.dashboard.processName}</th>
-                  <th className="py-2.5 px-3 font-semibold text-right">{t.dashboard.memory}</th>
-                  <th className="py-2.5 px-3 font-semibold text-right">{t.dashboard.cpu}</th>
+                  <th className="py-2.5 px-3 font-semibold text-right whitespace-nowrap">
+                    {t.dashboard.memory}
+                  </th>
+                  <th className="py-2.5 px-3 font-semibold text-right whitespace-nowrap">
+                    {t.dashboard.cpu}
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border-subtle)] text-sm">
@@ -378,34 +388,37 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         key={proc.pid}
                         className="hover:bg-[var(--bg-hover)]/45 transition-colors"
                       >
-                        <td className="py-3 px-3 font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                        <td className="py-3 px-3 font-mono text-xs text-[var(--text-muted)] tabular-nums whitespace-nowrap">
                           {proc.pid}
                         </td>
-                        <td className="py-3 px-3 min-w-[200px]">
-                          <div className="font-medium text-[var(--text-primary)]">
+                        <td className="py-3 px-3 min-w-0">
+                          <div
+                            className="font-medium text-[var(--text-primary)] truncate"
+                            title={proc.name}
+                          >
                             {proc.name}
                           </div>
                           {proc.exePath && (
                             <div
-                              className="text-[11px] font-mono text-[var(--text-muted)] truncate max-w-md"
+                              className="text-[11px] font-mono text-[var(--text-muted)] truncate"
                               title={proc.exePath}
                             >
                               {proc.exePath}
                             </div>
                           )}
                         </td>
-                        <td className="py-3 px-3 text-right tabular-nums">
+                        <td className="py-3 px-3 text-right tabular-nums whitespace-nowrap">
                           <div className="font-semibold text-[var(--text-primary)]">
                             {formatBytes(proc.memoryBytes)}
                           </div>
-                          <div className="mt-1 h-1.5 w-24 ml-auto rounded-full bg-[var(--bg-elevated)] overflow-hidden">
+                          <div className="mt-1 h-1.5 w-20 ml-auto rounded-full bg-[var(--bg-elevated)] overflow-hidden">
                             <div
                               className="h-full rounded-full bg-[var(--accent-primary)]"
                               style={{ width: `${Math.max(4, ramShare)}%` }}
                             />
                           </div>
                         </td>
-                        <td className="py-3 px-3 text-right font-mono text-xs font-semibold text-[var(--text-secondary)] tabular-nums">
+                        <td className="py-3 px-3 text-right font-mono text-xs font-semibold text-[var(--text-secondary)] tabular-nums whitespace-nowrap">
                           {proc.cpuUsagePercent.toFixed(1)}%
                         </td>
                       </tr>

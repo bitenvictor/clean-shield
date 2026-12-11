@@ -6,7 +6,13 @@ const PROTECTED_APPS_JSON: &str = include_str!("../../../catalogs/protected_apps
 const BLOATWARE_APPS_JSON: &str = include_str!("../../../catalogs/bloatware_apps.json");
 const SERVICES_TELEMETRY_JSON: &str = include_str!("../../../catalogs/services_telemetry.json");
 const CLEANER_TARGETS_JSON: &str = include_str!("../../../catalogs/cleaner_targets.json");
-const IOC_RULES_JSON: &str = include_str!("../../../catalogs/ioc_rules.json");
+const IOC_RULES_OBF: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/ioc_rules.obf.bin"));
+const IOC_XOR_KEY: &[u8; 32] = b"CleanShield-IoC-Mask-v0.1.1-Key!";
+
+#[cfg(test)]
+pub(crate) fn raw_obfuscated_ioc_bytes() -> &'static [u8] {
+    IOC_RULES_OBF
+}
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -226,14 +232,30 @@ pub fn load_cleaner_targets() -> Result<Vec<CleanerTargetEntry>, String> {
 }
 
 pub fn load_ioc_rules() -> Result<IocCatalog, String> {
-    serde_json::from_str(IOC_RULES_JSON)
-        .map_err(|e| format!("Failed to parse ioc_rules.json: {e}"))
+    let decoded: Vec<u8> = IOC_RULES_OBF
+        .iter()
+        .enumerate()
+        .map(|(i, b)| b ^ IOC_XOR_KEY[i % IOC_XOR_KEY.len()])
+        .collect();
+    serde_json::from_slice(&decoded).map_err(|e| format!("Failed to parse obfuscated ioc_rules: {e}"))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use regex::RegexBuilder;
+
+    #[test]
+    fn obfuscated_ioc_blob_contains_no_plaintext_signatures() {
+        let raw_lower = String::from_utf8_lossy(raw_obfuscated_ioc_bytes()).to_ascii_lowercase();
+        assert!(!raw_lower.contains("mimikatz"));
+        assert!(!raw_lower.contains("xmrig"));
+        assert!(!raw_lower.contains("stratum+tcp"));
+        assert!(!raw_lower.contains("sekurlsa"));
+        assert!(!raw_lower.contains("eicar-standard"));
+        let decoded = load_ioc_rules().expect("obfuscated ioc rules should decode cleanly");
+        assert!(decoded.heuristics.len() >= 10);
+    }
 
     #[test]
     fn all_embedded_catalogs_parse_cleanly() {

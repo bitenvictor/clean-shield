@@ -16,6 +16,7 @@ import {
 import { ConfirmModal } from "../components/ConfirmModal";
 import { MetricCard } from "../components/MetricCard";
 import { RiskBadge } from "../components/RiskBadge";
+import { ScanProgressBanner } from "../components/ScanProgressBanner";
 import { useI18n } from "../i18n";
 import { applyQuickScan, runQuickScanPreview } from "../services/tauriApi";
 import type {
@@ -187,6 +188,30 @@ export const QuickScanPage: React.FC<QuickScanPageProps> = ({ settings }) => {
           <span>{scanning ? t.quickScan.scanning : t.quickScan.runPreview}</span>
         </button>
       </section>
+
+      <ScanProgressBanner
+        active={scanning}
+        scanKey="quickScan"
+        title={t.quickScan.scanning}
+        phases={
+          language === "pt-BR"
+            ? [
+                "Coletando métricas e entradas de persistência",
+                "Verificando assinaturas no Microsoft Defender",
+                "Analisando arquivos locais (heurística e SHA-256)",
+                "Medindo temporários e inventário de apps",
+              ]
+            : [
+                "Collecting metrics & persistence entries",
+                "Running Microsoft Defender quick check",
+                "Scanning local files (heuristics & SHA-256)",
+                "Measuring temp junk & app inventory",
+              ]
+        }
+        defaultEstimateSeconds={60}
+        estimateRangeLabel="~45s – 2 min"
+        lastDurationMs={preview?.durationMs ?? null}
+      />
 
       {settings.dryRun && (
         <div
