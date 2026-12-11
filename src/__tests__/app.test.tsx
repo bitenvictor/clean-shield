@@ -98,4 +98,24 @@ describe("CleanShield App integration", () => {
       expect(screen.queryByText(ptBR.common.dryRunActive)).toBeNull();
     });
   });
+
+  it("renders Dashboard Top Processes table with table-fixed and all 4 columns", async () => {
+    render(
+      <I18nProvider>
+        <App />
+      </I18nProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText(ptBR.dashboard.topProcesses)).toBeTruthy();
+    });
+
+    const table = screen.getByRole("table");
+    expect(table.className).toContain("table-fixed");
+    expect(within(table).getByText(ptBR.dashboard.pid)).toBeTruthy();
+    expect(within(table).getByText(ptBR.dashboard.processName)).toBeTruthy();
+    expect(within(table).getByText(ptBR.dashboard.memory)).toBeTruthy();
+    expect(within(table).getByText(ptBR.dashboard.cpu)).toBeTruthy();
+  });
 });
+

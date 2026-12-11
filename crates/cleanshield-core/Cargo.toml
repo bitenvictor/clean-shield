@@ -1,6 +1,6 @@
 [package]
 name = "cleanshield-core"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Core malware scanning, cleanup, debloat/telemetry, and rollback safety engine for CleanShield"
 license = "MIT"

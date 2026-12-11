@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { ConfirmModal } from "../components/ConfirmModal";
 import { RiskBadge } from "../components/RiskBadge";
+import { ScanProgressBanner } from "../components/ScanProgressBanner";
 import { useI18n } from "../i18n";
 import { analyzeJunk, cleanJunk } from "../services/tauriApi";
 import type {
@@ -631,12 +632,27 @@ export const CleanerPage: React.FC<CleanerPageProps> = ({ settings }) => {
           </div>
         )}
 
-        {analyzing && (
-          <div className="cs-surface rounded-xl p-6 flex items-center justify-center gap-3 text-sm text-[var(--text-secondary)]">
-            <Loader2 className="w-5 h-5 animate-spin text-[var(--accent-primary)]" />
-            <span>{t.cleaner.analyzing}</span>
-          </div>
-        )}
+        <ScanProgressBanner
+          active={analyzing}
+          scanKey="cleanerAnalyze"
+          title={t.cleaner.analyzing}
+          phases={
+            isPt
+              ? [
+                  "Verificando pastas temporárias do Windows",
+                  "Calculando caches de navegadores (preservando cookies)",
+                  "Inspecionando alvos avançados e Lixeira",
+                ]
+              : [
+                  "Scanning Windows temporary directories",
+                  "Measuring browser caches (preserving cookies)",
+                  "Inspecting advanced targets & Recycle Bin",
+                ]
+          }
+          defaultEstimateSeconds={8}
+          estimateRangeLabel="~3s – 15s"
+          lastDurationMs={report?.durationMs ?? null}
+        />
 
         {report && !analyzing && (
           <div className="space-y-3">

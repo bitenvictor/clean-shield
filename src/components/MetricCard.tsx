@@ -56,7 +56,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
           <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
             {title}
           </p>
-          <p className="mt-1.5 text-2xl font-bold tracking-tight text-[var(--text-primary)] tabular-nums truncate">
+          <p className="mt-1.5 text-xl xl:text-2xl font-bold tracking-tight text-[var(--text-primary)] tabular-nums truncate" title={value}>
             {value}
           </p>
         </div>
@@ -86,9 +86,11 @@ export const MetricCard: React.FC<MetricCardProps> = ({
                 }}
               />
             </div>
-            <div className="flex items-center justify-between text-xs text-[var(--text-muted)] tabular-nums">
-              <span>{subtitle ?? ""}</span>
-              <span className="font-semibold" style={{ color: palette.color }}>
+            <div className="flex items-center justify-between gap-2 text-xs text-[var(--text-muted)] tabular-nums">
+              <span className="truncate min-w-0" title={subtitle ?? ""}>
+                {subtitle ?? ""}
+              </span>
+              <span className="font-semibold shrink-0" style={{ color: palette.color }}>
                 {clamped.toFixed(1)}%
               </span>
             </div>
