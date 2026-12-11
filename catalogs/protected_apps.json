@@ -1,0 +1,212 @@
+[
+  {
+    "id": "prot-windows-store",
+    "packagePattern": "Microsoft.WindowsStore",
+    "reasonPt": "Loja oficial do Windows; essencial para atualizar aplicativos do sistema e codecs.",
+    "reasonEn": "Official Microsoft Store; required to install and update core system apps and codecs."
+  },
+  {
+    "id": "prot-store-purchase",
+    "packagePattern": "Microsoft.StorePurchaseApp",
+    "reasonPt": "Componente de licenciamento e compras da Microsoft Store.",
+    "reasonEn": "Microsoft Store licensing and purchase integration component."
+  },
+  {
+    "id": "prot-desktop-app-installer",
+    "packagePattern": "Microsoft.DesktopAppInstaller",
+    "reasonPt": "Fornece o gerenciador de pacotes Winget e o instalador de pacotes .msix/.appx.",
+    "reasonEn": "Provides the Winget CLI package manager and .msix/.appx installer handler."
+  },
+  {
+    "id": "prot-sechealth-ui",
+    "packagePattern": "Microsoft.SecHealthUI",
+    "reasonPt": "Interface da Segurança do Windows (Windows Defender). Nunca deve ser removida.",
+    "reasonEn": "Windows Security (Windows Defender) UI host. Critical security component."
+  },
+  {
+    "id": "prot-windows-defender",
+    "packagePattern": "Microsoft.WindowsDefender",
+    "reasonPt": "Componentes principais do Microsoft Defender Antivírus.",
+    "reasonEn": "Core Microsoft Defender Antivirus application package."
+  },
+  {
+    "id": "prot-edge-webview",
+    "packagePattern": "Microsoft.EdgeWebView",
+    "reasonPt": "Motor WebView2 usado por aplicativos modernos do Windows, incluindo Tauri e Office.",
+    "reasonEn": "WebView2 runtime required by modern Windows apps, including Tauri and Office."
+  },
+  {
+    "id": "prot-webview2",
+    "packagePattern": "Microsoft.WebView2",
+    "reasonPt": "Runtime WebView2 essencial para renderização de interfaces no Windows.",
+    "reasonEn": "Essential WebView2 runtime component for Windows UI rendering."
+  },
+  {
+    "id": "prot-win32-webview",
+    "packagePattern": "Microsoft.Win32WebViewHost",
+    "reasonPt": "Host do sistema para diálogos de autenticação e conteúdo web em apps Win32.",
+    "reasonEn": "System host for authentication dialogs and embedded web views in Win32 apps."
+  },
+  {
+    "id": "prot-shell-experience",
+    "packagePattern": "Microsoft.Windows.ShellExperienceHost",
+    "reasonPt": "Controla elementos críticos da interface do Shell do Windows (bandeja, calendário, notificações).",
+    "reasonEn": "Hosts critical Windows Shell UI elements such as system tray flyouts and notifications."
+  },
+  {
+    "id": "prot-start-menu-experience",
+    "packagePattern": "Microsoft.Windows.StartMenuExperienceHost",
+    "reasonPt": "Responsável pelo funcionamento do Menu Iniciar no Windows 10/11.",
+    "reasonEn": "Core host process responsible for the Windows 10/11 Start Menu."
+  },
+  {
+    "id": "prot-vclibs",
+    "packagePattern": "Microsoft.VCLibs",
+    "reasonPt": "Bibliotecas C++ de tempo de execução exigidas pela maioria dos aplicativos UWP/WinUI.",
+    "reasonEn": "Visual C++ runtime libraries required by most UWP and WinUI applications."
+  },
+  {
+    "id": "prot-ui-xaml",
+    "packagePattern": "Microsoft.UI.Xaml",
+    "reasonPt": "Framework de controles WinUI utilizado por aplicativos nativos e do sistema.",
+    "reasonEn": "WinUI XAML control framework required by native and system applications."
+  },
+  {
+    "id": "prot-net-native",
+    "packagePattern": "Microsoft.NET.Native",
+    "reasonPt": "Runtime .NET Native exigido por diversos utilitários do Windows e da Store.",
+    "reasonEn": ".NET Native runtime dependency required by many Windows and Store apps."
+  },
+  {
+    "id": "prot-windows-app-runtime",
+    "packagePattern": "Microsoft.WindowsAppRuntime",
+    "reasonPt": "Windows App SDK Runtime necessário para aplicativos modernos do Windows 11.",
+    "reasonEn": "Windows App SDK Runtime dependency used by modern Windows 11 applications."
+  },
+  {
+    "id": "prot-aad-broker",
+    "packagePattern": "Microsoft.AAD.BrokerPlugin",
+    "reasonPt": "Provedor de autenticação corporativa e Microsoft Entra ID para login do sistema.",
+    "reasonEn": "Enterprise and Microsoft Entra ID authentication broker plugin."
+  },
+  {
+    "id": "prot-accounts-control",
+    "packagePattern": "Microsoft.AccountsControl",
+    "reasonPt": "Caixa de diálogo do sistema para adicionar e gerenciar contas Microsoft/corporativas.",
+    "reasonEn": "System UI host for adding and managing Microsoft and work accounts."
+  },
+  {
+    "id": "prot-cloud-experience",
+    "packagePattern": "Microsoft.Windows.CloudExperienceHost",
+    "reasonPt": "Fluxo de login de conta, OOBE e janelas de configuração inicial do Windows.",
+    "reasonEn": "System host for account sign-in flows, OOBE, and Windows setup experiences."
+  },
+  {
+    "id": "prot-bio-enrollment",
+    "packagePattern": "Microsoft.BioEnrollment",
+    "reasonPt": "Interface de cadastro biométrico e PIN do Windows Hello.",
+    "reasonEn": "Windows Hello biometric and PIN enrollment system UI."
+  },
+  {
+    "id": "prot-lock-app",
+    "packagePattern": "Microsoft.LockApp",
+    "reasonPt": "Tela de bloqueio padrão do Windows.",
+    "reasonEn": "Default Windows Lock Screen host application."
+  },
+  {
+    "id": "prot-windows-search",
+    "packagePattern": "Microsoft.Windows.Search",
+    "reasonPt": "Interface principal de pesquisa da Barra de Tarefas e Menu Iniciar.",
+    "reasonEn": "Core Windows Search UI for Taskbar and Start Menu search."
+  },
+  {
+    "id": "prot-windows-terminal",
+    "packagePattern": "Microsoft.WindowsTerminal",
+    "reasonPt": "Terminal padrão moderno do Windows para PowerShell, CMD e WSL.",
+    "reasonEn": "Modern default Windows Terminal for PowerShell, CMD, and WSL."
+  },
+  {
+    "id": "prot-cbs-preview",
+    "packagePattern": "Windows.CBSPreview",
+    "reasonPt": "Componente interno de visualização de pacotes de manutenção do Windows.",
+    "reasonEn": "Internal Component-Based Servicing (CBS) preview package."
+  },
+  {
+    "id": "prot-cred-dialog",
+    "packagePattern": "Microsoft.CredDialogHost",
+    "reasonPt": "Prompt de credenciais de segurança e elevação UAC do Windows.",
+    "reasonEn": "Windows Credential and security authentication dialog host."
+  },
+  {
+    "id": "prot-smartscreen-chx",
+    "packagePattern": "Microsoft.Windows.Apprep.ChxApp",
+    "reasonPt": "Interface de aviso do Windows Defender SmartScreen contra arquivos perigosos.",
+    "reasonEn": "Windows Defender SmartScreen warning prompt host."
+  },
+  {
+    "id": "prot-capture-picker",
+    "packagePattern": "Microsoft.Windows.CapturePicker",
+    "reasonPt": "Seletor de tela do sistema usado para gravação e compartilhamento de tela.",
+    "reasonEn": "System screen/window capture picker used by screen sharing apps."
+  },
+  {
+    "id": "prot-oobe-captive-portal",
+    "packagePattern": "Microsoft.Windows.OOBENetworkCaptivePortal",
+    "reasonPt": "Suporte para redes Wi-Fi com portal cativo durante autenticação.",
+    "reasonEn": "Captive portal Wi-Fi authentication support component."
+  },
+  {
+    "id": "prot-oobe-network-flow",
+    "packagePattern": "Microsoft.Windows.OOBENetworkConnectionFlow",
+    "reasonPt": "Fluxo de conexão de rede do sistema operacional.",
+    "reasonEn": "System network connection setup flow component."
+  },
+  {
+    "id": "prot-heif-extension",
+    "packagePattern": "Microsoft.HEIFImageExtension",
+    "reasonPt": "Extensão de codec necessária para abrir imagens HEIF/HEIC no sistema.",
+    "reasonEn": "System codec extension required to decode HEIF/HEIC images."
+  },
+  {
+    "id": "prot-vp9-extension",
+    "packagePattern": "Microsoft.VP9VideoExtensions",
+    "reasonPt": "Codec de vídeo VP9 usado por navegadores e reprodutores no Windows.",
+    "reasonEn": "VP9 hardware/software video codec extension for Windows."
+  },
+  {
+    "id": "prot-webp-extension",
+    "packagePattern": "Microsoft.WebpImageExtension",
+    "reasonPt": "Extensão do sistema para suporte nativo a imagens WebP.",
+    "reasonEn": "System extension for native WebP image support."
+  },
+  {
+    "id": "prot-web-media-extension",
+    "packagePattern": "Microsoft.WebMediaExtensions",
+    "reasonPt": "Extensões de mídia OGG/Vorbis/Theora para reprodução nativa no Windows.",
+    "reasonEn": "System OGG/Vorbis/Theora web media codec extensions."
+  },
+  {
+    "id": "prot-nvidia-control-panel",
+    "packagePattern": "NVIDIACorp.NVIDIAControlPanel",
+    "reasonPt": "Painel de controle do driver gráfico NVIDIA; não deve ser removido como bloatware.",
+    "reasonEn": "NVIDIA GPU driver control panel; protected hardware driver companion."
+  },
+  {
+    "id": "prot-intel-graphics",
+    "packagePattern": "AppUp.IntelGraphicsExperience",
+    "reasonPt": "Centro de Comando de Gráficos Intel vinculado ao driver de vídeo.",
+    "reasonEn": "Intel Graphics Command Center paired with Intel display drivers."
+  },
+  {
+    "id": "prot-amd-radeon",
+    "packagePattern": "AdvancedMicroDevicesInc-2.AMDRadeonSoftware",
+    "reasonPt": "Software do driver gráfico AMD Radeon; componente de driver protegido.",
+    "reasonEn": "AMD Radeon GPU driver companion app; protected hardware component."
+  },
+  {
+    "id": "prot-realtek-audio",
+    "packagePattern": "RealtekSemiconductorCorp.RealtekAudioControl",
+    "reasonPt": "Console de áudio Realtek necessário para configuração de microfone e saídas de som.",
+    "reasonEn": "Realtek Audio Console required for audio jack and microphone configuration."
+  }
+]

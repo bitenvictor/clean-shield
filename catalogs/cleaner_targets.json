@@ -1,0 +1,321 @@
+[
+  {
+    "id": "user_temp",
+    "namePt": "Arquivos Temporários do Usuário",
+    "nameEn": "User Temporary Files",
+    "descriptionPt": "Arquivos temporários criados por aplicativos no perfil do usuário atual.",
+    "descriptionEn": "Temporary files created by applications under the current user profile.",
+    "tier": "default",
+    "category": "System Temp",
+    "paths": [
+      "%TEMP%",
+      "%LOCALAPPDATA%\\Temp"
+    ],
+    "specialAction": "none",
+    "preservesNotePt": "Arquivos em uso por aplicativos abertos são ignorados com segurança.",
+    "preservesNoteEn": "Files currently locked by running applications are safely skipped."
+  },
+  {
+    "id": "windows_temp",
+    "namePt": "Arquivos Temporários do Windows",
+    "nameEn": "Windows System Temp",
+    "descriptionPt": "Arquivos temporários globais gerados por instaladores e serviços do sistema.",
+    "descriptionEn": "Global temporary files left behind by installers and system services.",
+    "tier": "default",
+    "category": "System Temp",
+    "paths": [
+      "%WINDIR%\\Temp"
+    ],
+    "specialAction": "none",
+    "preservesNotePt": "Preserva diretórios principais do sistema e arquivos atualmente travados.",
+    "preservesNoteEn": "Preserves core OS directories and files locked by active services."
+  },
+  {
+    "id": "windows_update_cache",
+    "namePt": "Cache de Downloads do Windows Update",
+    "nameEn": "Windows Update Download Cache",
+    "descriptionPt": "Pacotes antigos já baixados pelo Windows Update em SoftwareDistribution\\Download.",
+    "descriptionEn": "Downloaded Windows Update installer packages in SoftwareDistribution\\Download.",
+    "tier": "default",
+    "category": "Windows Servicing",
+    "paths": [
+      "%WINDIR%\\SoftwareDistribution\\Download"
+    ],
+    "specialAction": "windows_update",
+    "preservesNotePt": "Para o serviço wuauserv com segurança durante a limpeza e preserva o histórico de atualizações instaladas.",
+    "preservesNoteEn": "Safely stops wuauserv during cleanup and preserves installed update history."
+  },
+  {
+    "id": "delivery_optimization",
+    "namePt": "Cache de Otimização de Entrega",
+    "nameEn": "Delivery Optimization Cache",
+    "descriptionPt": "Cache P2P usado pelo Windows Update e Microsoft Store para distribuir pacotes.",
+    "descriptionEn": "Peer-to-peer update cache used by Windows Update and Microsoft Store.",
+    "tier": "default",
+    "category": "Windows Servicing",
+    "paths": [
+      "%WINDIR%\\ServiceProfiles\\NetworkService\\AppData\\Local\\Microsoft\\Windows\\DeliveryOptimization\\Cache"
+    ],
+    "specialAction": "none",
+    "preservesNotePt": "Não remove aplicativos instalados; apenas libera pacotes em cache.",
+    "preservesNoteEn": "Does not affect installed apps; only clears cached delivery blobs."
+  },
+  {
+    "id": "wer_reports",
+    "namePt": "Relatórios de Erro do Windows (WER)",
+    "nameEn": "Windows Error Reports (WER)",
+    "descriptionPt": "Dumps e relatórios de falhas antigos armazenados pelo Windows Error Reporting.",
+    "descriptionEn": "Old crash reports and diagnostic dumps queued by Windows Error Reporting.",
+    "tier": "default",
+    "category": "Logs & Diagnostics",
+    "paths": [
+      "%PROGRAMDATA%\\Microsoft\\Windows\\WER\\ReportQueue",
+      "%PROGRAMDATA%\\Microsoft\\Windows\\WER\\ReportArchive",
+      "%LOCALAPPDATA%\\Microsoft\\Windows\\WER\\ReportQueue",
+      "%LOCALAPPDATA%\\Microsoft\\Windows\\WER\\ReportArchive"
+    ],
+    "specialAction": "none",
+    "preservesNotePt": "Preserva logs de auditoria do sistema e configurações de diagnóstico.",
+    "preservesNoteEn": "Preserves system event audit logs and diagnostic preferences."
+  },
+  {
+    "id": "thumbnail_cache",
+    "namePt": "Cache de Miniaturas do Explorer",
+    "nameEn": "Windows Explorer Thumbnail Cache",
+    "descriptionPt": "Banco de miniaturas (thumbcache_*.db) regenerado automaticamente sob demanda.",
+    "descriptionEn": "Thumbnail database files (thumbcache_*.db) automatically rebuilt as needed.",
+    "tier": "default",
+    "category": "Shell & Graphics",
+    "paths": [
+      "%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer\\thumbcache_*.db",
+      "%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer\\iconcache_*.db"
+    ],
+    "specialAction": "none",
+    "preservesNotePt": "Nenhuma imagem ou documento pessoal é alterado; apenas previews em cache.",
+    "preservesNoteEn": "Personal photos and documents are untouched; only cached preview DBs are cleared."
+  },
+  {
+    "id": "directx_shader_cache",
+    "namePt": "Cache de Shaders DirectX",
+    "nameEn": "DirectX Shader Cache",
+    "descriptionPt": "Shaders compilados temporariamente pelo DirectX e drivers gráficos.",
+    "descriptionEn": "Compiled graphics shaders cached by DirectX.",
+    "tier": "default",
+    "category": "Shell & Graphics",
+    "paths": [
+      "%LOCALAPPDATA%\\D3DSCache"
+    ],
+    "specialAction": "none",
+    "preservesNotePt": "Jogos e apps recompilam shaders automaticamente na próxima execução.",
+    "preservesNoteEn": "Games and apps rebuild shaders automatically on next launch."
+  },
+  {
+    "id": "recycle_bin",
+    "namePt": "Lixeira do Windows",
+    "nameEn": "Windows Recycle Bin",
+    "descriptionPt": "Esvazia arquivos excluídos que permanecem ocupando espaço na Lixeira.",
+    "descriptionEn": "Empties deleted files currently occupying space in the Recycle Bin.",
+    "tier": "default",
+    "category": "System Temp",
+    "paths": [],
+    "specialAction": "recycle_bin",
+    "preservesNotePt": "Remove permanentemente apenas itens já enviados à Lixeira pelo usuário.",
+    "preservesNoteEn": "Permanently deletes only items already moved to the Recycle Bin."
+  },
+  {
+    "id": "chrome_cache",
+    "namePt": "Cache do Google Chrome",
+    "nameEn": "Google Chrome Cache",
+    "descriptionPt": "Cache de navegação, imagens e scripts temporários do Google Chrome.",
+    "descriptionEn": "Temporary web cache, media, and code cache for Google Chrome.",
+    "tier": "default",
+    "category": "Browser Caches",
+    "paths": [
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Cache",
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Code Cache",
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\GPUCache"
+    ],
+    "specialAction": "none",
+    "preservesNotePt": "Preserva senhas, cookies, sessões abertas, favoritos e histórico.",
+    "preservesNoteEn": "Preserves passwords, cookies, active logins, bookmarks, and history."
+  },
+  {
+    "id": "edge_cache",
+    "namePt": "Cache do Microsoft Edge",
+    "nameEn": "Microsoft Edge Cache",
+    "descriptionPt": "Cache de navegação, scripts compilados e GPU cache do Microsoft Edge.",
+    "descriptionEn": "Web browsing cache, Code Cache, and GPUCache for Microsoft Edge.",
+    "tier": "default",
+    "category": "Browser Caches",
+    "paths": [
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Default\\Cache",
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Default\\Code Cache",
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Default\\GPUCache"
+    ],
+    "specialAction": "none",
+    "preservesNotePt": "Preserva senhas, cookies, sessões de login, favoritos e extensões.",
+    "preservesNoteEn": "Preserves passwords, cookies, login sessions, bookmarks, and extensions."
+  },
+  {
+    "id": "firefox_cache",
+    "namePt": "Cache do Mozilla Firefox",
+    "nameEn": "Mozilla Firefox Cache",
+    "descriptionPt": "Arquivos em cache de perfis locais do Mozilla Firefox.",
+    "descriptionEn": "Local profile cache2 directories for Mozilla Firefox.",
+    "tier": "default",
+    "category": "Browser Caches",
+    "paths": [
+      "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\cache2",
+      "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\startupCache"
+    ],
+    "specialAction": "none",
+    "preservesNotePt": "Preserva perfis, logins, cookies, extensões e histórico de navegação.",
+    "preservesNoteEn": "Preserves profiles, logins, cookies, extensions, and browsing history."
+  },
+  {
+    "id": "brave_cache",
+    "namePt": "Cache do Brave Browser",
+    "nameEn": "Brave Browser Cache",
+    "descriptionPt": "Cache web, scripts e GPU cache do navegador Brave.",
+    "descriptionEn": "Web browsing cache, Code Cache, and GPUCache for Brave.",
+    "tier": "default",
+    "category": "Browser Caches",
+    "paths": [
+      "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cache",
+      "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Code Cache",
+      "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\GPUCache"
+    ],
+    "specialAction": "none",
+    "preservesNotePt": "Preserva Brave Rewards, carteiras, cookies, senhas e favoritos.",
+    "preservesNoteEn": "Preserves Brave Rewards, wallet state, cookies, passwords, and bookmarks."
+  },
+  {
+    "id": "opera_cache",
+    "namePt": "Cache do Opera / Opera GX",
+    "nameEn": "Opera / Opera GX Cache",
+    "descriptionPt": "Arquivos em cache do Opera Stable e Opera GX.",
+    "descriptionEn": "Cached browsing files for Opera Stable and Opera GX.",
+    "tier": "default",
+    "category": "Browser Caches",
+    "paths": [
+      "%LOCALAPPDATA%\\Opera Software\\Opera Stable\\Cache",
+      "%LOCALAPPDATA%\\Opera Software\\Opera Stable\\Code Cache",
+      "%LOCALAPPDATA%\\Opera Software\\Opera GX Stable\\Cache",
+      "%LOCALAPPDATA%\\Opera Software\\Opera GX Stable\\Code Cache"
+    ],
+    "specialAction": "none",
+    "preservesNotePt": "Preserva sessões, favoritos, cookies e senhas salvas.",
+    "preservesNoteEn": "Preserves sessions, bookmarks, cookies, and saved passwords."
+  },
+  {
+    "id": "dism_winsxs",
+    "namePt": "Limpeza de Componentes do Windows (DISM WinSxS)",
+    "nameEn": "Windows Component Store Cleanup (DISM WinSxS)",
+    "descriptionPt": "Executa DISM /Online /Cleanup-Image /StartComponentCleanup para remover versões antigas substituídas.",
+    "descriptionEn": "Runs DISM /Online /Cleanup-Image /StartComponentCleanup to purge superseded component versions.",
+    "tier": "advanced",
+    "category": "Advanced OS Servicing",
+    "paths": [
+      "%WINDIR%\\WinSxS\\Temp"
+    ],
+    "specialAction": "dism",
+    "preservesNotePt": "Pode levar alguns minutos. Nunca remove componentes ativos; apenas versões antigas já substituídas.",
+    "preservesNoteEn": "May take several minutes. Never removes active components; only superseded backups."
+  },
+  {
+    "id": "discord_cache",
+    "namePt": "Cache do Discord",
+    "nameEn": "Discord Cache",
+    "descriptionPt": "Mídias e imagens em cache baixadas pelo cliente Discord.",
+    "descriptionEn": "Cached images, embeds, and temporary media from the Discord desktop client.",
+    "tier": "advanced",
+    "category": "App Caches",
+    "paths": [
+      "%APPDATA%\\discord\\Cache",
+      "%APPDATA%\\discord\\Code Cache",
+      "%APPDATA%\\discord\\GPUCache"
+    ],
+    "specialAction": "none",
+    "preservesNotePt": "Preserva sua conta conectada, servidores e configurações de áudio.",
+    "preservesNoteEn": "Preserves your login session, servers, and voice settings."
+  },
+  {
+    "id": "steam_cache",
+    "namePt": "Cache do Steam (Navegador e Downloads)",
+    "nameEn": "Steam Client Cache",
+    "descriptionPt": "Cache do navegador interno da Steam e arquivos temporários de download.",
+    "descriptionEn": "Steam internal browser htmlcache and temporary download staging files.",
+    "tier": "advanced",
+    "category": "App Caches",
+    "paths": [
+      "%LOCALAPPDATA%\\Steam\\htmlcache",
+      "%PROGRAMFILES(X86)%\\Steam\\appcache\\httpcache"
+    ],
+    "specialAction": "none",
+    "preservesNotePt": "Preserva jogos instalados, saves locais e credenciais da conta Steam.",
+    "preservesNoteEn": "Preserves installed games, local saves, and Steam account credentials."
+  },
+  {
+    "id": "spotify_cache",
+    "namePt": "Cache de Streaming do Spotify",
+    "nameEn": "Spotify Cache",
+    "descriptionPt": "Cache local de faixas reproduzidas e capas do cliente Spotify.",
+    "descriptionEn": "Cached audio chunks and artwork stored by the Spotify desktop app.",
+    "tier": "advanced",
+    "category": "App Caches",
+    "paths": [
+      "%LOCALAPPDATA%\\Spotify\\Storage",
+      "%LOCALAPPDATA%\\Spotify\\Browser\\Cache"
+    ],
+    "specialAction": "none",
+    "preservesNotePt": "Faixas baixadas offline podem precisar ser sincronizadas novamente; login e playlists ficam intactos.",
+    "preservesNoteEn": "Offline downloaded tracks may need re-syncing; account login and playlists remain intact."
+  },
+  {
+    "id": "npm_cache",
+    "namePt": "Cache de Pacotes npm",
+    "nameEn": "npm Package Cache",
+    "descriptionPt": "Cache global de pacotes JavaScript baixados pelo Node/npm.",
+    "descriptionEn": "Global package tarball cache created by Node.js/npm.",
+    "tier": "advanced",
+    "category": "Developer Caches",
+    "paths": [
+      "%LOCALAPPDATA%\\npm-cache",
+      "%APPDATA%\\npm-cache"
+    ],
+    "specialAction": "none",
+    "preservesNotePt": "Preserva node_modules dos seus projetos; apenas limpa tarballs globais em cache.",
+    "preservesNoteEn": "Preserves project node_modules; only removes global cached package tarballs."
+  },
+  {
+    "id": "pip_cache",
+    "namePt": "Cache de Pacotes pip (Python)",
+    "nameEn": "Python pip Cache",
+    "descriptionPt": "Cache de wheels e downloads de pacotes Python gerenciados pelo pip.",
+    "descriptionEn": "Cached Python wheels and archives stored by pip.",
+    "tier": "advanced",
+    "category": "Developer Caches",
+    "paths": [
+      "%LOCALAPPDATA%\\pip\\Cache"
+    ],
+    "specialAction": "none",
+    "preservesNotePt": "Não remove ambientes virtuais nem pacotes instalados.",
+    "preservesNoteEn": "Does not affect installed Python packages or virtual environments."
+  },
+  {
+    "id": "nuget_cache",
+    "namePt": "Cache de Pacotes NuGet (.NET)",
+    "nameEn": "NuGet Package Cache",
+    "descriptionPt": "Cache HTTP local e pacotes temporários do NuGet/.NET.",
+    "descriptionEn": "Local NuGet v3 HTTP cache and temporary package downloads.",
+    "tier": "advanced",
+    "category": "Developer Caches",
+    "paths": [
+      "%LOCALAPPDATA%\\NuGet\\v3-cache",
+      "%LOCALAPPDATA%\\NuGet\\plugins-cache"
+    ],
+    "specialAction": "none",
+    "preservesNotePt": "Preserva pacotes ativos em %USERPROFILE%\\.nuget\\packages.",
+    "preservesNoteEn": "Preserves active packages in %USERPROFILE%\\.nuget\\packages."
+  }
+]

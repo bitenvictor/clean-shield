@@ -1,0 +1,28 @@
+[package]
+name = "cleanshield"
+version = "0.1.0"
+description = "CleanShield — System Security & Optimizer"
+authors = ["Victor Bitencourt"]
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "cleanshield_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "cleanshield"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+cleanshield-core = { path = "../crates/cleanshield-core" }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "6"

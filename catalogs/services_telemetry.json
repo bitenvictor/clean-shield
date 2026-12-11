@@ -1,0 +1,222 @@
+[
+  {
+    "id": "svc-diagtrack",
+    "kind": "service",
+    "name": "DiagTrack",
+    "displayName": "Connected User Experiences and Telemetry",
+    "profile": "conservative",
+    "riskLevel": "safe",
+    "recommendedStartupType": "disabled",
+    "descriptionPt": "Serviço principal de coleta e envio de telemetria diagnóstica do Windows para a Microsoft.",
+    "descriptionEn": "Primary Windows diagnostic telemetry collection and upload service."
+  },
+  {
+    "id": "svc-dmwappush",
+    "kind": "service",
+    "name": "dmwappushservice",
+    "displayName": "Device Management Wireless Application Protocol (WAP) Push",
+    "profile": "conservative",
+    "riskLevel": "safe",
+    "recommendedStartupType": "disabled",
+    "descriptionPt": "Serviço de roteamento push usado em conjunto com a telemetria e gerenciamento remoto MDM.",
+    "descriptionEn": "WAP push message routing service paired with telemetry and enterprise MDM."
+  },
+  {
+    "id": "svc-mapsbroker",
+    "kind": "service",
+    "name": "MapsBroker",
+    "displayName": "Downloaded Maps Manager",
+    "profile": "recommended",
+    "riskLevel": "safe",
+    "recommendedStartupType": "disabled",
+    "descriptionPt": "Gerencia mapas offline baixados pelo aplicativo Mapas do Windows.",
+    "descriptionEn": "Manages offline map data downloaded by the Windows Maps application."
+  },
+  {
+    "id": "svc-fax",
+    "kind": "service",
+    "name": "Fax",
+    "displayName": "Windows Fax Service",
+    "profile": "conservative",
+    "riskLevel": "safe",
+    "recommendedStartupType": "disabled",
+    "descriptionPt": "Suporte legado para envio e recebimento de fax por modem.",
+    "descriptionEn": "Legacy support for sending and receiving faxes via modem."
+  },
+  {
+    "id": "svc-xblauth",
+    "kind": "service",
+    "name": "XblAuthManager",
+    "displayName": "Xbox Live Auth Manager",
+    "profile": "aggressive",
+    "riskLevel": "moderate",
+    "recommendedStartupType": "manual",
+    "descriptionPt": "Autenticação Xbox Live; defina como Manual ou desative apenas se não jogar jogos Xbox/Game Pass.",
+    "descriptionEn": "Xbox Live authentication; set to Manual or disable only if you do not play Xbox/Game Pass games."
+  },
+  {
+    "id": "svc-xblgamesave",
+    "kind": "service",
+    "name": "XblGameSave",
+    "displayName": "Xbox Live Game Save",
+    "profile": "aggressive",
+    "riskLevel": "moderate",
+    "recommendedStartupType": "manual",
+    "descriptionPt": "Sincroniza saves na nuvem do Xbox Live.",
+    "descriptionEn": "Syncs cloud save data for Xbox Live titles."
+  },
+  {
+    "id": "svc-xboxgip",
+    "kind": "service",
+    "name": "XboxGipSvc",
+    "displayName": "Xbox Accessory Management Service",
+    "profile": "aggressive",
+    "riskLevel": "moderate",
+    "recommendedStartupType": "manual",
+    "descriptionPt": "Gerenciamento de acessórios Xbox (controles sem fio/adaptadores Xbox).",
+    "descriptionEn": "Manages Xbox wireless controllers and Xbox accessory dongles."
+  },
+  {
+    "id": "svc-xboxnetapi",
+    "kind": "service",
+    "name": "XboxNetApiSvc",
+    "displayName": "Xbox Live Networking Service",
+    "profile": "aggressive",
+    "riskLevel": "moderate",
+    "recommendedStartupType": "manual",
+    "descriptionPt": "Serviço de rede multiplayer do Xbox Live (Teredo/NAT).",
+    "descriptionEn": "Xbox Live multiplayer networking service."
+  },
+  {
+    "id": "svc-retaildemo",
+    "kind": "service",
+    "name": "RetailDemo",
+    "displayName": "Retail Demo Service",
+    "profile": "conservative",
+    "riskLevel": "safe",
+    "recommendedStartupType": "disabled",
+    "descriptionPt": "Modo demonstração para computadores expostos em lojas de varejo.",
+    "descriptionEn": "Retail store kiosk demonstration service; completely unused on personal PCs."
+  },
+  {
+    "id": "svc-wersvc",
+    "kind": "service",
+    "name": "WerSvc",
+    "displayName": "Windows Error Reporting Service",
+    "profile": "recommended",
+    "riskLevel": "safe",
+    "recommendedStartupType": "disabled",
+    "descriptionPt": "Envia relatórios automáticos de falhas de aplicativos à Microsoft.",
+    "descriptionEn": "Collects and uploads application crash reports to Microsoft."
+  },
+  {
+    "id": "svc-remoteregistry",
+    "kind": "service",
+    "name": "RemoteRegistry",
+    "displayName": "Remote Registry",
+    "profile": "conservative",
+    "riskLevel": "safe",
+    "recommendedStartupType": "disabled",
+    "descriptionPt": "Permite alteração remota do Registro do Windows via rede; desativar aumenta a segurança.",
+    "descriptionEn": "Allows remote network modification of the Windows Registry; disabling hardens security."
+  },
+  {
+    "id": "svc-wmpnetwork",
+    "kind": "service",
+    "name": "WMPNetworkSvc",
+    "displayName": "Windows Media Player Network Sharing Service",
+    "profile": "recommended",
+    "riskLevel": "safe",
+    "recommendedStartupType": "disabled",
+    "descriptionPt": "Compartilha bibliotecas do Windows Media Player legado na rede local.",
+    "descriptionEn": "Shares legacy Windows Media Player libraries over local networks."
+  },
+  {
+    "id": "svc-sysmain",
+    "kind": "service",
+    "name": "SysMain",
+    "displayName": "SysMain (Superfetch)",
+    "profile": "aggressive",
+    "riskLevel": "advanced",
+    "recommendedStartupType": "disabled",
+    "descriptionPt": "Pré-carrega aplicativos frequentes na RAM. Desativar em SSDs rápidos reduz escritas/uso de disco, mas pode diminuir cache em HDs.",
+    "descriptionEn": "Preloads frequent apps into RAM. Disabling on fast SSDs can reduce background I/O, though HDD systems may benefit from keeping it."
+  },
+  {
+    "id": "task-compat-appraiser",
+    "kind": "task",
+    "name": "\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser",
+    "displayName": "Microsoft Compatibility Appraiser",
+    "profile": "conservative",
+    "riskLevel": "safe",
+    "recommendedStartupType": "disabled",
+    "descriptionPt": "Tarefa agendada que analisa aplicativos instalados e envia telemetria de compatibilidade.",
+    "descriptionEn": "Scheduled task that scans installed programs and sends compatibility telemetry."
+  },
+  {
+    "id": "task-program-data-updater",
+    "kind": "task",
+    "name": "\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater",
+    "displayName": "ProgramDataUpdater",
+    "profile": "conservative",
+    "riskLevel": "safe",
+    "recommendedStartupType": "disabled",
+    "descriptionPt": "Coleta metadados de telemetria de aplicativos para o Programa de Aperfeiçoamento.",
+    "descriptionEn": "Collects program telemetry data for the Customer Experience Improvement Program."
+  },
+  {
+    "id": "task-ceip-consolidator",
+    "kind": "task",
+    "name": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator",
+    "displayName": "CEIP Consolidator",
+    "profile": "conservative",
+    "riskLevel": "safe",
+    "recommendedStartupType": "disabled",
+    "descriptionPt": "Agrupa e envia dados do Programa de Aperfeiçoamento da Experiência do Cliente (CEIP).",
+    "descriptionEn": "Aggregates and uploads Customer Experience Improvement Program (CEIP) telemetry."
+  },
+  {
+    "id": "task-ceip-usb",
+    "kind": "task",
+    "name": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip",
+    "displayName": "USB CEIP Telemetry",
+    "profile": "conservative",
+    "riskLevel": "safe",
+    "recommendedStartupType": "disabled",
+    "descriptionPt": "Coleta estatísticas de dispositivos USB conectados para envio à Microsoft.",
+    "descriptionEn": "Collects Universal Serial Bus device statistics for Microsoft telemetry."
+  },
+  {
+    "id": "task-autochk-proxy",
+    "kind": "task",
+    "name": "\\Microsoft\\Windows\\Autochk\\Proxy",
+    "displayName": "Autochk Telemetry Proxy",
+    "profile": "recommended",
+    "riskLevel": "safe",
+    "recommendedStartupType": "disabled",
+    "descriptionPt": "Coleta dados SQM/telemetria após verificações de disco Autochk.",
+    "descriptionEn": "Collects and uploads SQM telemetry generated during Autochk disk checks."
+  },
+  {
+    "id": "task-feedback-dmclient",
+    "kind": "task",
+    "name": "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClient",
+    "displayName": "Feedback SIUF DmClient",
+    "profile": "recommended",
+    "riskLevel": "safe",
+    "recommendedStartupType": "disabled",
+    "descriptionPt": "Envia solicitações de pesquisa de satisfação e diagnósticos do Windows Feedback.",
+    "descriptionEn": "Handles Windows Feedback SIUF survey prompts and diagnostic uploads."
+  },
+  {
+    "id": "task-feedback-dmclient-scenario",
+    "kind": "task",
+    "name": "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload",
+    "displayName": "Feedback SIUF Scenario Download",
+    "profile": "recommended",
+    "riskLevel": "safe",
+    "recommendedStartupType": "disabled",
+    "descriptionPt": "Baixa cenários de coleta de feedback em segundo plano.",
+    "descriptionEn": "Downloads background Windows Feedback scenario configurations."
+  }
+]

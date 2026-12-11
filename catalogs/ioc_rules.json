@@ -1,0 +1,190 @@
+{
+  "hashes": [
+    {
+      "sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+      "name": "EICAR-Standard-AntiVirus-Test-File",
+      "family": "Test.EICAR",
+      "severity": "critical",
+      "descriptionPt": "Arquivo de teste padrão EICAR para validação segura de detecção antimalware.",
+      "descriptionEn": "Standard EICAR antivirus test file signature used to safely verify detection."
+    },
+    {
+      "sha256": "ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa",
+      "name": "WannaCry.Ransomware.Sample",
+      "family": "Ransom.WannaCry",
+      "severity": "critical",
+      "descriptionPt": "Assinatura SHA-256 conhecida do ransomware WannaCry (IOC público de inteligência de ameaças).",
+      "descriptionEn": "Known WannaCry ransomware sample SHA-256 (public threat intelligence IOC)."
+    },
+    {
+      "sha256": "24d004a104d4d54034dbcffc2a4b19a11f39008a575aa614ea04703480b1022c",
+      "name": "WannaCry.Dropper.Sample",
+      "family": "Ransom.WannaCry",
+      "severity": "critical",
+      "descriptionPt": "Assinatura SHA-256 conhecida do dropper WannaCry.",
+      "descriptionEn": "Known WannaCry dropper SHA-256 hash indicator."
+    },
+    {
+      "sha256": "027cc450ef5f8c5f653329641ec1fed91f694e0d229928963b30f6b0d7d3a745",
+      "name": "NotPetya.Wiper.Sample",
+      "family": "Wiper.NotPetya",
+      "severity": "critical",
+      "descriptionPt": "Hash SHA-256 conhecido associado ao wiper/ransomware NotPetya.",
+      "descriptionEn": "Known SHA-256 indicator associated with NotPetya wiper malware."
+    },
+    {
+      "sha256": "61c7710a9975e25f31d5bb1778a88d487018f2b823f9f5d79248a77e14357239",
+      "name": "AgentTesla.Infostealer.Sample",
+      "family": "Stealer.AgentTesla",
+      "severity": "high",
+      "descriptionPt": "Hash SHA-256 conhecido de amostra do infostealer AgentTesla.",
+      "descriptionEn": "Known SHA-256 indicator associated with AgentTesla infostealer."
+    }
+  ],
+  "heuristics": [
+    {
+      "id": "heur-ps-encoded-command",
+      "name": "PowerShell EncodedCommand Execution",
+      "matchType": "regex",
+      "pattern": "(?i)(powershell|pwsh)(\\.exe)?\\s+.*\\s-(e|en|enc|enco|encodedcommand)\\s+[A-Za-z0-9+/=]{16,}",
+      "caseInsensitive": true,
+      "severity": "high",
+      "category": "Obfuscation",
+      "descriptionPt": "Execução do PowerShell com payload Base64 ofuscado (-EncodedCommand/-enc).",
+      "descriptionEn": "PowerShell invocation using obfuscated Base64 -EncodedCommand/-enc payload.",
+      "targetScopes": ["script", "commandLine", "persistence"]
+    },
+    {
+      "id": "heur-ps-iex-downloadstring",
+      "name": "PowerShell IEX Download Cradle",
+      "matchType": "regex",
+      "pattern": "(?i)(invoke-expression|\\biex\\b).*?(downloadstring|downloaddata|net\\.webclient|invoke-webrequest|\\biwr\\b|\\birm\\b|invoke-restmethod)",
+      "caseInsensitive": true,
+      "severity": "critical",
+      "category": "Fileless Execution",
+      "descriptionPt": "Padrão típico de download e execução em memória via PowerShell (IEX + DownloadString/WebClient).",
+      "descriptionEn": "Classic fileless PowerShell download-and-execute cradle (IEX + DownloadString/WebClient).",
+      "targetScopes": ["script", "commandLine", "persistence"]
+    },
+    {
+      "id": "heur-defender-tampering",
+      "name": "Windows Defender Exclusion / Tampering",
+      "matchType": "regex",
+      "pattern": "(?i)(add-mppreference\\s+.*-(exclusionpath|exclusionprocess|exclusionextension)|set-mppreference\\s+.*-disablerealtimemonitoring\\s+(\\$true|1))",
+      "caseInsensitive": true,
+      "severity": "critical",
+      "category": "Defense Evasion",
+      "descriptionPt": "Tentativa de adicionar exclusões ou desativar a proteção em tempo real do Microsoft Defender.",
+      "descriptionEn": "Attempt to inject Microsoft Defender exclusions or disable real-time protection.",
+      "targetScopes": ["script", "commandLine", "persistence"]
+    },
+    {
+      "id": "heur-double-extension",
+      "name": "Suspicious Masqueraded Double Extension",
+      "matchType": "pathRegex",
+      "pattern": "(?i)\\.(pdf|docx?|xlsx?|pptx?|txt|jpe?g|png|gif|zip|rar)\\.(exe|scr|bat|cmd|vbs|vbe|js|jse|ps1|hta|com|pif)$",
+      "caseInsensitive": true,
+      "severity": "high",
+      "category": "Masquerading",
+      "descriptionPt": "Arquivo com dupla extensão enganosa (ex.: fatura.pdf.exe) comum em anexos maliciosos.",
+      "descriptionEn": "File using deceptive double extension (e.g., invoice.pdf.exe) common in malware lures.",
+      "targetScopes": ["filePath", "persistence"]
+    },
+    {
+      "id": "heur-crypto-miner",
+      "name": "Cryptocurrency Miner Indicators",
+      "matchType": "regex",
+      "pattern": "(?i)(stratum\\+tcp://|stratum\\+ssl://|\\bxmrig\\b|--donate-level|--algo\\s+rx/0|pool\\.minexmr)",
+      "caseInsensitive": true,
+      "severity": "high",
+      "category": "Cryptomining",
+      "descriptionPt": "Parâmetros de pool de mineração Stratum ou assinaturas do minerador XMRig detectados.",
+      "descriptionEn": "Stratum mining pool URI or XMRig cryptominer parameters detected.",
+      "targetScopes": ["script", "commandLine", "persistence", "binaryText"]
+    },
+    {
+      "id": "heur-credential-stealer",
+      "name": "Credential Dumping / Browser Stealer Pattern",
+      "matchType": "regex",
+      "pattern": "(?i)(sekurlsa::logonpasswords|comsvcs\\.dll[,\\s]+minidump|\\bmimikatz\\b|(Login Data|Local State).*CryptUnprotectData|\\\\lsass\\.dmp)",
+      "caseInsensitive": true,
+      "severity": "critical",
+      "category": "Credential Access",
+      "descriptionPt": "Padrão associado a extração de credenciais LSASS, Mimikatz ou roubo de senhas de navegadores.",
+      "descriptionEn": "Pattern matching LSASS credential dumping, Mimikatz, or browser credential harvesting.",
+      "targetScopes": ["script", "commandLine", "binaryText"]
+    },
+    {
+      "id": "heur-suspicious-temp-exec",
+      "name": "Executable / Script Running from Temp or AppData",
+      "matchType": "pathRegex",
+      "pattern": "(?i)(\\\\appdata\\\\local\\\\temp\\\\|\\\\windows\\\\temp\\\\|/tmp/).*\\.(exe|dll|scr|bat|vbs|ps1|hta)$",
+      "caseInsensitive": true,
+      "severity": "medium",
+      "category": "Suspicious Location",
+      "descriptionPt": "Executável ou script persistente localizado diretamente em pasta Temp.",
+      "descriptionEn": "Executable or script residing directly inside a temporary folder.",
+      "targetScopes": ["filePath", "persistence"]
+    },
+    {
+      "id": "heur-certutil-decode",
+      "name": "Certutil Living-off-the-Land Download/Decode",
+      "matchType": "regex",
+      "pattern": "(?i)\\bcertutil(\\.exe)?\\b.*(-decode|-decodehex|-urlcache)",
+      "caseInsensitive": true,
+      "severity": "high",
+      "category": "LOLBin",
+      "descriptionPt": "Uso de certutil.exe para baixar payloads externos ou decodificar binários ocultos.",
+      "descriptionEn": "Use of certutil.exe to download remote payloads or decode hidden executables.",
+      "targetScopes": ["script", "commandLine", "persistence"]
+    },
+    {
+      "id": "heur-mshta-http",
+      "name": "MSHTA Remote Script Execution",
+      "matchType": "regex",
+      "pattern": "(?i)\\bmshta(\\.exe)?\\b\\s+.*(https?://|vbscript:|javascript:)",
+      "caseInsensitive": true,
+      "severity": "critical",
+      "category": "LOLBin",
+      "descriptionPt": "Execução remota ou inline de código HTA/VBScript via mshta.exe.",
+      "descriptionEn": "Remote HTTP or inline script execution via mshta.exe.",
+      "targetScopes": ["script", "commandLine", "persistence"]
+    },
+    {
+      "id": "heur-lolbin-regsvr32-bitsadmin",
+      "name": "Regsvr32 / Bitsadmin Remote Payload Execution",
+      "matchType": "regex",
+      "pattern": "(?i)(\\bregsvr32(\\.exe)?\\b.*/i:https?://|\\bbitsadmin(\\.exe)?\\b.*/transfer\\b)",
+      "caseInsensitive": true,
+      "severity": "high",
+      "category": "LOLBin",
+      "descriptionPt": "Uso suspeito de regsvr32 (Squiblydoo) ou bitsadmin para baixar e executar payloads.",
+      "descriptionEn": "Suspicious regsvr32 scriptlet URL execution or bitsadmin transfer.",
+      "targetScopes": ["script", "commandLine", "persistence"]
+    },
+    {
+      "id": "heur-ps-hidden-bypass",
+      "name": "Hidden PowerShell ExecutionPolicy Bypass",
+      "matchType": "regex",
+      "pattern": "(?i)(powershell|pwsh)(\\.exe)?\\s+.*-(w|windowstyle)\\s+hidden.*-(ep|executionpolicy)\\s+bypass",
+      "caseInsensitive": true,
+      "severity": "high",
+      "category": "Defense Evasion",
+      "descriptionPt": "PowerShell configurado com janela oculta e ignora política de execução.",
+      "descriptionEn": "PowerShell launched with hidden window and execution policy bypass.",
+      "targetScopes": ["script", "commandLine", "persistence"]
+    },
+    {
+      "id": "heur-eicar-string",
+      "name": "EICAR Standard Test String",
+      "matchType": "substring",
+      "pattern": "X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*",
+      "caseInsensitive": false,
+      "severity": "critical",
+      "category": "Test Signature",
+      "descriptionPt": "Assinatura textual do arquivo padrão de teste EICAR.",
+      "descriptionEn": "Text signature of the standard EICAR antivirus test string.",
+      "targetScopes": ["script", "binaryText"]
+    }
+  ]
+}
